@@ -1,0 +1,8 @@
+{
+  "region": "us",
+  "note": "Simplified example for a demo. Not legal advice and not a claim of compliance.",
+  "consent_model": "opt_out",
+  "without_consent": "anonymous",
+  "allowed_identifiers": ["anon_id", "email", "phone"],
+  "retention_days": 90
+}

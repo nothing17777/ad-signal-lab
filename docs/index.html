@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src data:; style-src 'self'; script-src 'self'">
+  <title>ad-signal-lab: what did the ads actually cause?</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p class="name">ad-signal-lab</p>
+    <h1>In this simulation, retargeting ads were credited with 2,293 purchases. They caused 335.</h1>
+    <p class="lede">This pipeline collects ad events, hides who they belong to, credits purchases to ads, then checks that credit against people who were randomly never shown the ad. All of the people are simulated.</p>
+    <nav><a href="#lift">Cause</a><a href="#funnel">Events</a><a href="#privacy">Privacy</a><a href="#health">Feed health</a><a href="https://github.com/nothing17777/ad-signal-lab">Source</a></nav>
+  </header>
+  <noscript><p>This page needs JavaScript to draw its charts.</p></noscript>
+  <main>
+    <section id="lift">
+      <h2>Credited is not caused</h2>
+      <p>One person in five was randomly never shown the ad. Comparing buyers in the two groups estimates what the ad added. Because the data is simulated, the true answer is also known.</p>
+      <ul class="legend">
+        <li><i class="swatch credited"></i>credited by attribution</li>
+        <li><i class="swatch caused"></i>truly caused (known only in simulation)</li>
+        <li><i class="swatch estimate"></i>holdout estimate, 95% interval</li>
+      </ul>
+      <div id="liftChart"></div>
+      <div class="table-wrap"><table id="liftTable"></table></div>
+      <p class="note">A wide interval that includes zero means this experiment alone could not show the ad did anything, even when it truly did.</p>
+    </section>
+
+    <section id="funnel">
+      <h2>From raw events to credit</h2>
+      <p>What happened to everything the two sources sent, before any report is made.</p>
+      <dl class="tiles" id="intake"></dl>
+      <h3>People reaching each step</h3>
+      <div id="stages" class="chart"></div>
+      <h3>Who got credit for each purchase</h3>
+      <div id="credit" class="chart"></div>
+      <p class="note">Last click within 7 days, otherwise last view within 1 day. Credit is not the same as cause.</p>
+    </section>
+
+    <section id="privacy">
+      <h2>The price of privacy</h2>
+      <p>Each person adds at most one purchase (value capped at $200) and random noise hides whether any one person is in the data. Smaller ε means more privacy and more noise.</p>
+      <div class="control">
+        <label for="eps">Privacy budget ε for one report</label>
+        <output id="epsValue"></output>
+        <input id="eps" type="range" min="0" step="1">
+        <div class="ends"><span>more private</span><span>more accurate</span></div>
+      </div>
+      <dl class="tiles" id="errors"></dl>
+      <div class="table-wrap"><table id="release"></table></div>
+      <h3>Average error at each budget</h3>
+      <div id="curve" class="chart"></div>
+      <p class="note" id="biasNote"></p>
+    </section>
+
+    <section id="health">
+      <h2>Is a feed broken?</h2>
+      <p>Five faults, each injected into one feed. The line is how abnormal that hour looked; hours with too little traffic to judge score zero. Two weeks are simulated, and the first builds the baseline.</p>
+      <div id="panels" class="panels"></div>
+      <h3>Across 60 runs not used to choose the thresholds</h3>
+      <div class="table-wrap"><table id="detection"></table></div>
+    </section>
+  </main>
+  <footer>
+    <p>Synthetic data only. Hashing identifiers is pseudonymisation, not anonymisation. The region policies are simplified examples, not legal advice or a claim of compliance with any law. Regenerate this page's data with <code>npm run demo:export</code>.</p>
+    <p><a href="CONCEPTS.md">Background notes and sources</a></p>
+  </footer>
+  <div id="tip" role="status" hidden></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
