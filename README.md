@@ -2,9 +2,11 @@
 
 A small ad conversion measurement pipeline that asks how well ads worked while protecting the people being measured. It runs **entirely on synthetic data**.
 
-**[See the results](https://nothing17777.github.io/ad-signal-lab/)**
+**[Play the budget game](https://nothing17777.github.io/ad-signal-lab/)** or **[see the results](https://nothing17777.github.io/ad-signal-lab/results.html)**
 
-![Purchases credited to each campaign compared with purchases it caused](docs/img/dashboard.png)
+![The budget game: sales credited to each campaign next to what the test group measured](docs/img/share.png)
+
+In the game you spend $12,000 a week for four weeks and try to find the ads that cause sales. Each week runs this project's simulator, attribution and holdout estimate in your browser: `npm run site` strips the types from `src/` into `docs/lib/`, and CI checks the two match. The prices and later markets are made up for the game, and ads never wear out in it.
 
 Events come in from a browser and a server, identities are hashed before anything is stored, purchases are credited to ads, reports are released with differential-privacy noise, data feeds are watched for breakage, and last-click credit is checked against a randomised holdout.
 
@@ -17,7 +19,8 @@ npm ci
 npm run check        # type check
 npm test
 npm start            # API on http://127.0.0.1:8787
-npm run demo:serve   # dashboard on http://127.0.0.1:8788
+npm run demo:serve   # game and results on http://127.0.0.1:8788
+npm run site         # rebuild docs/lib after changing src/
 ```
 
 ```sh
@@ -78,7 +81,7 @@ synth.ts, feedsim.ts ─► experiments.ts ─► scripts/ ─► docs/ (static 
 
 ## How it is tested
 
-`npm test` (33 tests):
+`npm test` (35 tests):
 
 - Attribution against a deliberately naive reference on 3000 random inputs with many ties and shared identifiers.
 - The server process is killed with `SIGKILL` under load; every acknowledged batch must still be there, with no half batches.

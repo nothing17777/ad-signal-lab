@@ -16,3 +16,5 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm test
+      # The page must run the same simulator that was just tested.
+      - run: npm run site && git diff --exit-code docs/lib

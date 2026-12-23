@@ -4,12 +4,11 @@ import { Identity } from './identity.ts';
 import { estimateLift, type Lift } from './incrementality.ts';
 import { boundedTotals, DEFAULT_REPORT, noisyReport, type ReportConfig } from './reporting.ts';
 import type { Conversion } from './attribution.ts';
-import { dedupe } from './attribution.ts';
+import { DEDUP_WINDOW, dedupe } from './attribution.ts';
 import { loadPolicies, permits } from './privacy.ts';
 import { alerts, healthByHour, MONITORS, type HourHealth, type Monitor, type Rule } from './quality.ts';
 import { intBelow, mulberry32 } from './random.ts';
 import { CAMPAIGNS, generate, toEvents, type Person } from './synth.ts';
-import { DEDUP_WINDOW } from './pipeline.ts';
 
 // The measurements behind the README. Scripts print them; tests check their direction.
 

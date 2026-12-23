@@ -1,5 +1,5 @@
 import type { Event } from './attribution.ts';
-import { permits, type Policy } from './privacy.ts';
+import { permits, type Policy } from './consent.ts';
 import { exponential, mulberry32 } from './random.ts';
 import { DAY, HOUR, type Channel, type Consent, type EventName } from './types.ts';
 
@@ -35,7 +35,23 @@ export interface Dataset {
   people: Person[];
 }
 
-export function generate(seed: number, users: number, start = STUDY_START): Dataset {
+export interface Campaign {
+  id: string;
+  base: number;
+  lift: number;
+  exposure: number;
+  click: number;
+}
+
+/** Overrides for the budget game: how many people each campaign reaches, and its true effect. */
+export interface Plan {
+  people: number[];
+  holdout: number;
+  campaigns: Campaign[];
+}
+
+export function generate(seed: number, users: number, start = STUDY_START, plan?: Plan): Dataset {
+  const assigned = plan?.people.flatMap((n, i) => Array<Campaign>(n).fill(plan.campaigns[i]!));
   const random = mulberry32(seed);
   const chance = (p: number) => random() < p;
   const feed: FeedItem[] = [];
@@ -53,9 +69,9 @@ export function generate(seed: number, users: number, start = STUDY_START): Data
     return eventId;
   };
 
-  for (let i = 0; i < users; i++) {
-    const campaign = CAMPAIGNS[i % CAMPAIGNS.length]!;
-    const holdout = chance(HOLDOUT_SHARE);
+  for (let i = 0; i < (assigned?.length ?? users); i++) {
+    const campaign = assigned?.[i] ?? CAMPAIGNS[i % CAMPAIGNS.length]!;
+    const holdout = chance(plan?.holdout ?? HOLDOUT_SHARE);
     const r = random();
     const region = r < 0.3 ? 'eu' : r < 0.55 ? 'us-ca' : 'us';
     const c = random();

@@ -1,0 +1,12 @@
+.code{padding:14px 0}
+#status{font-size:18px;font-weight:600;min-height:27px}
+.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:13px;color:var(--soft)}.key span::before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;background:#b9bfc9}.key .test::before{background:var(--blue)}.key .truth::before{background:var(--good)}
+.campaign{display:grid;grid-template-columns:250px minmax(0,1fr);gap:28px;align-items:center;padding:16px 0;border-top:1px solid var(--line)}
+.campaign label{display:grid;grid-template-columns:1fr auto;font-weight:600;font-size:17px}.campaign label output{font-weight:600;color:var(--ink)}.campaign small{display:block;font-size:13px;color:var(--soft)}
+.bars{display:grid;gap:5px;min-height:74px;align-content:center}.bars p{color:var(--soft)}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:10px;align-items:center;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}.bar svg{display:block;width:100%;height:20px}.bar.credit{color:#69717d}.bar.credit rect{fill:#b9bfc9}.bar.test rect{fill:var(--blue)}.bar.truth rect{fill:var(--good)}.bar line{stroke:var(--ink);stroke-width:2}
+.bar b{white-space:nowrap}
+#result{padding-top:16px;border-top:1px solid var(--line)}#race{display:grid;gap:8px;padding:12px 0}#race div{display:grid;grid-template-columns:190px minmax(0,1fr) 64px;gap:12px;align-items:center}#race svg{display:block;width:100%;height:28px}#race rect{fill:#b9bfc9}#race .you rect{fill:var(--blue)}#race .you{font-weight:600}#race b{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.campaign{grid-template-columns:minmax(0,1fr);gap:10px}.bars{min-height:0}#race div{grid-template-columns:118px minmax(0,1fr) 48px;font-size:14px}}
+/* On phones the result line stays in sight while the controls are used. */
+@media(max-width:900px){header{position:static}.bench{display:flex;flex-direction:column;align-items:stretch;gap:14px}.view{display:contents}#status{position:sticky;top:0;z-index:3;padding:8px 0;background:#fff}}

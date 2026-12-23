@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Conflict, DEDUP_WINDOW } from '../src/pipeline.ts';
+import { DEDUP_WINDOW } from '../src/attribution.ts';
+import { Conflict } from '../src/pipeline.ts';
 import { validateEvent } from '../src/schema.ts';
 import { mulberry32 } from '../src/random.ts';
 import { HOUR, DAY } from '../src/types.ts';

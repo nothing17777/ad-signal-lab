@@ -16,6 +16,7 @@
     "eval:privacy": "node scripts/eval-privacy.ts",
     "eval:quality": "node scripts/eval-quality.ts",
     "eval:incrementality": "node scripts/eval-incrementality.ts",
+    "site": "node scripts/build-site.ts",
     "demo:export": "node scripts/export-demo.ts",
     "demo:serve": "node scripts/serve-docs.ts",
     "loadtest": "node scripts/loadtest.ts"

@@ -1,13 +1,12 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { attribute, dedupe, DEFAULT_WINDOWS, type Conversion, type Event } from './attribution.ts';
+import { attribute, DEDUP_WINDOW, dedupe, DEFAULT_WINDOWS, type Conversion, type Event } from './attribution.ts';
 import { Identity } from './identity.ts';
 import { Log, recover } from './log.ts';
 import { applyPolicy, hashedIds, hasher, loadKey, loadPolicies, policyFor, type Policy, type Withdrawal } from './privacy.ts';
 import { normaliseEmail, normalisePhone, validateEvent } from './schema.ts';
-import { HOUR, type Channel, type IdKind, type StoredEvent } from './types.ts';
+import { type Channel, type IdKind, type StoredEvent } from './types.ts';
 
-export const DEDUP_WINDOW = 48 * HOUR;
 export const MAX_BATCH = 1000;
 
 export interface BatchResult {

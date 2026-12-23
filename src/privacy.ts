@@ -1,16 +1,10 @@
 import { createHmac, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { DAY, type Channel, type Consent, type IdKind, type IncomingEvent, type StoredEvent } from './types.ts';
+import { permits, type Policy } from './consent.ts';
+import { DAY, type Channel, type IdKind, type IncomingEvent, type StoredEvent } from './types.ts';
 
-export interface Policy {
-  region: string;
-  note: string;
-  consent_model: 'opt_in' | 'opt_out';
-  without_consent: 'drop' | 'anonymous';
-  allowed_identifiers: IdKind[];
-  retention_days: number;
-}
+export { permits, type Policy };
 
 export function loadPolicies(dir = join(import.meta.dirname, '..', 'policies')): Map<string, Policy> {
   const policies = new Map<string, Policy>();
@@ -52,9 +46,6 @@ export function loadKey(dataDir: string, fromEnv = process.env.HASH_KEY): Buffer
   if (!existsSync(path)) writeFileSync(path, randomBytes(32), { mode: 0o600, flag: 'wx' });
   return readFileSync(path);
 }
-
-export const permits = (policy: Policy, consent: Consent): boolean =>
-  policy.consent_model === 'opt_in' ? consent === 'granted' : consent !== 'denied';
 
 export function hashedIds(event: Pick<IncomingEvent, 'user'>, kinds: IdKind[], hash: ReturnType<typeof hasher>): string[] {
   return kinds.flatMap((kind) => {

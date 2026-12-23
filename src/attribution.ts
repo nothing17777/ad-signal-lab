@@ -1,7 +1,10 @@
 import type { Identity } from './identity.ts';
-import { DAY, type StoredEvent } from './types.ts';
+import { DAY, HOUR, type StoredEvent } from './types.ts';
 
 export type Event = Pick<StoredEvent, 'id' | 'name' | 'time' | 'ids' | 'campaign' | 'value_cents' | 'attributable' | 'source' | 'channel'>;
+
+/** Copies of one event further apart than this are treated as different events. */
+export const DEDUP_WINDOW = 48 * HOUR;
 
 export interface Windows {
   click: number;
